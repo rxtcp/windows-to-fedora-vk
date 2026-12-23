@@ -219,7 +219,7 @@ def send_in_edge(chat_url, stream, message_chars, *, manifest=None, export_folde
                     print("Fedora проверит полученные сообщения, когда отправка остановится.", flush=True)
 
                 if transfer_round.number == 1:
-                    print("На Fedora нажмите «Импорт из Windows». Оставьте Edge и этот скрипт открытыми.", flush=True)
+                    print("На Fedora нажмите «ВК → Linux». Оставьте Edge и этот скрипт открытыми.", flush=True)
                 try:
                     feedback = wait_for_feedback(page, peer, transfer_round)
                 except PlaywrightTimeout as error:
@@ -271,7 +271,7 @@ def main():
         print("Fedora подтвердила проверку и распаковку.")
     else:
         send_in_edge(chat_url, stream, args.message_chars)
-        print("Выгрузка отправлена. На Fedora нажмите «Импорт из Windows».")
+        print("Выгрузка отправлена. На Fedora нажмите «ВК → Linux».")
 
 
 if __name__ == "__main__":

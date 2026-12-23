@@ -5,7 +5,7 @@ import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {QuickToggle, SystemIndicator} from 'resource:///org/gnome/shell/ui/quickSettings.js';
 
-const TITLE = 'Импорт из Windows';
+const TITLE = 'ВК → Linux';
 
 export default class ReceiveVkExtension extends Extension {
     _running = false;
