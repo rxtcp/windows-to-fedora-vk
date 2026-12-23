@@ -1,0 +1,7 @@
+{
+  "uuid": "receive-vk@rxtcp.local",
+  "name": "Импорт из Windows",
+  "description": "Запускает импорт из папки vk-transfer в быстрых настройках GNOME.",
+  "shell-version": ["51"],
+  "version": 2
+}
