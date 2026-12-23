@@ -1,1 +1,3 @@
 /.env
+/.vk-playwright/
+__pycache__/

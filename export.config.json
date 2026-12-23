@@ -1,3 +1,5 @@
 {
-  "MaxMessageChars": 4000
+  "MaxMessageChars": 4000,
+  "PythonExe": "",
+  "ChatUrl": ""
 }

@@ -21,6 +21,12 @@ import zipfile
 import zlib
 
 
+class PartError(ValueError):
+    def __init__(self, number, message):
+        super().__init__(message)
+        self.number = number
+
+
 def parse_header(text, name):
     try:
         header = json.loads(text)
@@ -78,8 +84,11 @@ def rebuild_archive(inbox, archive):
         for number in range(1, part_count + 1):
             filename = f"part-{number:06d}.txt"
             if filename not in filenames:
-                raise ValueError(f"Отсутствует часть {filename}.")
-            data = read_part(inbox / filename, number, manifest, min(chunk_size, remaining))
+                raise PartError(number, f"Отсутствует часть {filename}.")
+            try:
+                data = read_part(inbox / filename, number, manifest, min(chunk_size, remaining))
+            except ValueError as error:
+                raise PartError(number, str(error)) from error
             target.write(data)
             archive_hash.update(data)
             remaining -= len(data)
@@ -152,6 +161,7 @@ def main():
     parser = argparse.ArgumentParser(prog="bash import.sh", description="Проверить и распаковать пересылку.")
     parser.add_argument("inbox", nargs="?", type=Path, default=root / "given_after_exports")
     parser.add_argument("--history-dir", type=Path, help="Папка для хранения отдельных импортов.")
+    parser.add_argument("--report-bad-part", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args(sys.argv[2:])
 
     work_root = args.history_dir if args.history_dir is not None else root
@@ -160,7 +170,12 @@ def main():
         archive = Path(work) / "archive.zip"
         staging = Path(work) / "restored"
         staging.mkdir()
-        rebuild_archive(args.inbox, archive)
+        try:
+            rebuild_archive(args.inbox, archive)
+        except PartError as error:
+            if args.report_bad_part:
+                print(f"VK_BAD_PART={error.number}", file=sys.stderr)
+            raise
         extract_archive(archive, staging)
         if args.history_dir is not None:
             destination = publish_history(staging, args.history_dir)
